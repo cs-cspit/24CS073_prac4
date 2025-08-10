@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Multi-Page Cards with FAQs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      padding: 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #4a148c;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 0 8px;
+      padding: 8px 16px;
+      background-color: #4a148c;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #6a1b9a;
+    }
+    #page1:target {
+  display: flex;
+}
+
+
+    .card-container {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card-container:target {
+      display: flex;
+    }
+
+    
+    .card {
+      background: #fff;
+      flex: 1 1 300px;
+      max-width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        flex: 1 1 45%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+    }
+
+    .notification {
+      background: #4a148c;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+      position: relative;
+      border-radius: 0 0 8px 8px;
+      margin: -20px -20px 20px -20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notification button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 40px auto;
+    }
+
+    .faq {
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 15px;
+      background-color: #4a148c;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.3s;
+    }
+
+    .faq-question:hover {
+      background-color: #6a1b9a;
+    }
+
+    .faq-answer {
+      padding: 0 15px;
+      background: #f9f9f9;
+      display: none;
+    }
+
+    .faq-answer p {
+      margin: 15px 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="notification" class="notification">
+    <span>This is a notification popup banner!</span>
+    <button onclick="dismissBanner()">×</button>
+  </div>
+
+  <h1>Card Slider</h1>
+
+  <nav>
+    <a href="#page1" id="link1">Page 1</a>
+    <a href="#page2" id="link2">Page 2</a>
+    <a href="#page3" id="link3">Page 3</a>
+  </nav>
+
+  <div class="pages">
+    <div class="card-container" id="page1">
+      <div class="card">
+        <h3>Card 1</h3>
+        <img src="https://cdn.pixabay.com/photo/2018/08/04/11/30/draw-3583548_1280.png" alt="">
+      </div>
+      <div class="card">
+        <h3>Card 2</h3>
+        <img src="https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg" alt="">
+      </div>
+      <div class="card">
+        <h3>Card 3</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA-7UIYLcEK1mAwct1XgW8aSMnvm3ZEQBYgQ&s" alt="">
+      </div>
+    </div>
+
+    <div class="card-container" id="page2">
+      <div class="card">
+        <h3>Card 4</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOiVTtmHy1IPxGhMuuoxwWz-kjqEkyi8Vc-w&s" alt="">
+      </div>
+      <div class="card">
+        <h3>Card 5</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLeEJ47c_Y9g5VeNDcUWmFMuvpjB4LsrR3ZQ&s" alt="">
+      </div>
+      <div class="card">
+        <h3>Card 6</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7-99uuhLsqlkAjHZDrRUec0g0CrU5stZJtw&s" alt="">
+      </div>
+    </div>
+
+    <div class="card-container" id="page3">
+      <div class="card">
+        <h3>Card 7</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSPs_LzOY4NWEih-fwmtezQLB-FXfw5eHgbQ&s" alt="">
+      </div>
+      <div class="card">
+        <h3>Card 8</h3>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4bltNxyXCmTTjBUSrTkHyy5_10dIpwnkvDw&s" alt="">
+      </div>
+      <div class="card">
+        <h3>Card 9</h3>
+        <img src="https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg" alt="">
+      </div>
+    </div>
+  </div>
+  <br><br>
+
+  <h2>Frequently Asked Questions</h2>
+  <hr>
+  <div class="faq-section">
+    <div class="faq">
+      <button class="faq-question">How is the DOM selected and manipulated?</button>
+      <div class="faq-answer">
+        <p>By using JavaScript selectors (getElementById, querySelector) and modifying properties or attributes</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <button class="faq-question">How are pages switched?</button>
+      <div class="faq-answer">
+        <p>Using anchor tags and CSS `:target` selectors to simulate page navigation without reloading.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <button class="faq-question">How is interactivity enhancing usability?</button>
+      <div class="faq-answer">
+        <p>By making content engaging, organized, and easy to navigate.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <hr>
+    <br>
+    &copy; 2025 Patel Prince
+  </footer>
+
+  <script>
+    function dismissBanner() {
+      document.getElementById('notification').style.display = 'none';
+    }
+
+    function highlightCurrentPage() {
+      const hash = window.location.hash || "#page1";
+      const links = {
+        "#page1": "link1",
+        "#page2": "link2",
+        "#page3": "link3"
+      };
+      Object.values(links).forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+      const activeLinkId = links[hash];
+      if (activeLinkId) {
+        document.getElementById(activeLinkId).classList.add("active");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const questions = document.querySelectorAll(".faq-question");
+      questions.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const answer = btn.nextElementSibling;
+          const isOpen = answer.style.display === "block";
+          document.querySelectorAll(".faq-answer").forEach(a => a.style.display = "none");
+          answer.style.display = isOpen ? "none" : "block";
+        });
+      });
+
+      highlightCurrentPage();
+    });
+    
+
+    window.addEventListener("hashchange", highlightCurrentPage);
+  </script>
+
+</body>
+</html>
